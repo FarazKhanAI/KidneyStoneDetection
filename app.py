@@ -73,6 +73,7 @@ def health():
         'model_name': detector.model_name
     })
 
+
 if __name__ == '__main__':
     print("🚀 Kidney Stone Detection API Starting...")
     print("📌 Using YOLOv11m model (same as Colab)")

@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+env/
+.venv/
+
+# Virtual environment
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project files
+static/uploads/*
+static/results/*
+models/*.onnx
+models/*.pt
+*.log

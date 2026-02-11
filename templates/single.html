@@ -3,43 +3,77 @@
 {% block title %}Single Image Detection{% endblock %}
 
 {% block content %}
-<a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+<!-- Top bar: only "Upload New Image" button (hidden initially) -->
+<div style="display: flex; justify-content: flex-start; margin-bottom: 20px;">
+    <button id="resetBtn" class="btn btn-outline" style="display: none; align-items: center; gap: 8px;">
+        <span style="font-size: 1.2rem;">📤</span> Upload New Image
+    </button>
+</div>
 
-<h2 style="margin-bottom: 20px;">🔍 Single Image Detection</h2>
+<!-- Home Button Container – visible only when upload section is visible -->
+<div id="homeButtonContainer" style="text-align: left; margin-bottom: 15px;">
+    <a href="{{ url_for('home') }}" class="btn btn-outline" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+        <span style="font-size: 1.2rem;">🏠</span> Go to Home
+    </a>
+</div>
 
-<div style="display: flex; gap: 30px; flex-wrap: wrap;">
-    <!-- Left: Upload & Controls -->
-    <div style="flex: 1; min-width: 300px;">
-        <div class="upload-area" id="uploadArea">
-            <div class="upload-icon">📷</div>
-            <div style="font-size: 1.2rem; margin-bottom: 10px;">Drag & drop or click to upload</div>
-            <div style="color: var(--text-secondary);">JPG, PNG, BMP, TIFF (max 10MB)</div>
-            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+<h2 style="margin-bottom: 20px; text-align: center;">🔍 Single Image Detection</h2>
+
+<!-- === UPLOAD SECTION (visible initially) === -->
+<div id="uploadSection" style="display: block;">
+    <div class="upload-area" id="uploadArea" style="max-width: 600px; margin: 0 auto;">
+        <div class="upload-icon">📷</div>
+        <div style="font-size: 1.2rem; margin-bottom: 10px;">Drag & drop or click to upload</div>
+        <div style="color: var(--text-secondary);">JPG, PNG, BMP, TIFF (max 10MB)</div>
+        <input type="file" id="fileInput" accept="image/*" style="display: none;">
+    </div>
+    <div id="uploadError" class="error-box" style="max-width: 600px; margin: 15px auto 0;"></div>
+</div>
+
+<!-- === IMAGE PREVIEW & PROCESSING SECTION (hidden initially) === -->
+<div id="processingSection" style="display: none;">
+    <!-- Two‑column grid for images -->
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start;">
+        <!-- LEFT COLUMN: Original Image -->
+        <div class="image-box" style="text-align: center;">
+            <div style="margin-bottom: 12px; font-weight: 600; color: var(--text-secondary);">🖼️ Original</div>
+            <img id="originalImg" src="#" alt="Original" style="max-width: 100%; max-height: 350px; border-radius: 16px; box-shadow: var(--shadow); display: none; margin: 0 auto;">
         </div>
-        <div id="selectedInfo" class="info-box" style="display: none;"></div>
-        <button class="btn btn-primary" id="processBtn" style="width: 100%; margin-top: 20px;" disabled>🔬 Detect Stones</button>
-        <div id="loader" style="display: none; text-align: center; margin-top: 20px;">
-            <div class="spinner"></div>
-            <div style="margin-top: 10px;">Processing image...</div>
+
+        <!-- RIGHT COLUMN: Result -->
+        <div class="image-box" style="text-align: center;">
+            <div style="margin-bottom: 12px; font-weight: 600; color: var(--text-secondary);">🔬 Result</div>
+            <!-- Loading spinner -->
+            <div id="resultLoader" style="display: none; text-align: center; padding: 40px 0;">
+                <div class="spinner"></div>
+                <div style="margin-top: 15px; color: var(--text-secondary);">Processing image...</div>
+            </div>
+            <!-- Result image -->
+            <img id="resultImg" src="#" alt="Detection Result" style="max-width: 100%; max-height: 350px; border-radius: 16px; box-shadow: var(--shadow); display: none; margin: 0 auto;">
+            <!-- Download button – placed BELOW the result image -->
+            <div style="margin-top: 20px; text-align: center;">
+                <a id="downloadBtn" href="#" download="kidney_stone_result.jpg" 
+                   style="display: none; background: var(--accent-primary); color: white; padding: 10px 24px; border-radius: 40px; text-decoration: none; font-size: 1rem; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.2);">
+                    ⬇ Download Result
+                </a>
+            </div>
         </div>
-        <div id="errorBox" class="error-box"></div>
     </div>
 
-    <!-- Right: Preview & Result -->
-    <div style="flex: 1; min-width: 300px;">
-        <div class="image-preview">
-            <div class="image-box">
-                <div style="margin-bottom: 10px; color: var(--text-secondary);">Original</div>
-                <img id="originalImg" src="#" alt="Original" style="display: none;">
-            </div>
-            <div class="image-box">
-                <div style="margin-bottom: 10px; color: var(--text-secondary);">Result</div>
-                <img id="resultImg" src="#" alt="Result" style="display: none;">
-                <a id="downloadBtn" href="#" download="kidney_stone_result.jpg" style="display: none; margin-top: 10px;" class="btn btn-primary">⬇ Download Result</a>
-            </div>
-        </div>
+    <!-- DETECT BUTTON (centered, appears after image is selected) -->
+    <div style="text-align: center; margin: 30px 0 20px;">
+        <button id="detectBtn" class="btn btn-primary" style="padding: 14px 48px; font-size: 1.1rem;" disabled>🔬 Detect Stones</button>
+    </div>
+
+    <!-- === SUMMARY SECTION – appears below both images after detection === -->
+    <div id="summarySection" style="display: none; max-width: 600px; margin: 30px auto 0; padding: 20px; background: var(--bg-surface); border-radius: 16px; text-align: center; border: 1px solid var(--border-color);">
+        <h3 style="margin-bottom: 15px; color: var(--text-primary);">📊 Detection Summary</h3>
+        <div id="summaryContent" style="color: var(--text-secondary); line-height: 1.8;"></div>
     </div>
 </div>
+
+<!-- Global error box (for API errors) -->
+<div id="apiError" class="error-box" style="max-width: 600px; margin: 20px auto 0; display: none;"></div>
 {% endblock %}
 
 {% block scripts %}

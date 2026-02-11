@@ -7,64 +7,71 @@
 ![Python](https://img.shields.io/badge/Python-3.10+-green)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
-**Real-time kidney stone detection using YOLOv11m deep learning model**
+**Real‑time kidney stone detection using YOLOv11m – now with modern responsive UI and dark mode**
 
 [Features](#-features) • [Quick Start](#-quick-start) • [Usage](#-usage) • [API](#-api) • [Project Structure](#-project-structure)
 
 </div>
 
+---
+
 ## 📋 Overview
 
-A professional Flask web application for detecting kidney stones in medical ultrasound/CT scan images using a trained YOLOv11m model. The application provides an intuitive web interface for medical professionals and researchers to upload images and get instant detection results.
+A professional Flask web application for detecting kidney stones in medical ultrasound/CT scan images using a trained YOLOv11m model (ONNX, CPU‑optimized).  
+The application features a **completely redesigned frontend** with:
 
-<div align="center">
-  <img src="https://img.shields.io/badge/Accuracy-83.5%25_mAP50-brightgreen" alt="Accuracy">
-  <img src="https://img.shields.io/badge/Inference_Time-1_2s-yellow" alt="Inference Time">
-  <img src="https://img.shields.io/badge/CPU_Only-✓-success" alt="CPU Only">
-</div>
+- 🌗 **Dark / Light theme toggle** (persistent user preference)
+- 🏠 **Home page** with two clear entry points
+- 🖼️ **Single image detection** – upload, preview, detect, summary, download
+- 📁 **Batch processing** – select a folder (max 15 images), process with progress, view results, download all as ZIP
+
+All backend inference remains **identical to the Colab‑trained model** – no accuracy trade‑offs.
+
+---
 
 ## ✨ Features
 
-- **🖼️ Simple Interface**: Clean, modern web interface with drag & drop
-- **⚡ Real-time Detection**: YOLOv11m model inference on CPU (1-2 seconds per image)
-- **🎯 Accurate Results**: Same accuracy as Google Colab (83.5% mAP50)
-- **📊 Visual Results**: Bounding boxes around detected stones with confidence scores
-- **🧹 Automatic Cleanup**: Temporary files deleted after 30 minutes
-- **🚀 Production Ready**: Multi-threaded server with background model loading
-- **📱 Responsive Design**: Works on desktop and mobile devices
+| Feature | Description |
+|--------|-------------|
+| **Modern Responsive UI** | Clean, medical‑inspired design. Works flawlessly on desktop, tablet, and mobile. |
+| **Dark / Light Mode** | Toggle theme with one click – your choice is saved. |
+| **Single Image Detection** | Drag & drop or click to upload. View original and result side‑by‑side. Download processed image. Detailed summary card. |
+| **Batch Processing** | Select a folder (up to 15 images). Real‑time progress indicator. Grid of all results. One‑click ZIP download. |
+| **High Accuracy** | Uses the same YOLOv11m ONNX model as Google Colab – **83.5% mAP50**. |
+| **CPU Optimized** | Runs on any machine without GPU – 1‑2 seconds per image. |
+| **Automatic Cleanup** | Temporary uploads and results deleted after 30 minutes. |
+| **Production Ready** | Multi‑threaded Waitress server, background model loading. |
+
+---
 
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Windows/Linux/Mac
-- Python 3.10+
-- 4GB RAM minimum
-- Modern web browser
+- Windows / Linux / macOS
+- Python 3.10 or higher
+- 4GB RAM (minimum)
+- Modern web browser (Chrome, Firefox, Edge, Safari)
 
 ### Installation (3 Steps)
 
-1. **Clone/Create Project**
+1. **Clone / Create Project**
 ```bash
-# Create project directory
 mkdir KidneyStoneDetection
 cd KidneyStoneDetection
 ```
 
-2. **Setup Environment**
+2. **Setup Environment & Install Dependencies**
 ```bash
-# Create virtual environment
 conda create -n kidney_stone python=3.10.14 -y
 conda activate kidney_stone
 
-# Install dependencies
 pip install Flask==3.0.0 waitress==3.0.1
 pip install ultralytics==8.4.13 torch==2.9.0 torchvision==0.24.0
 pip install onnxruntime==1.23.2 opencv-python==4.9.0.80 Pillow==10.1.0 numpy==1.26.4
 ```
 
-3. **Add Your Model**
+3. **Add Your Trained Model**
 ```bash
-# Copy your trained model to models folder
 mkdir models
 # Copy your best.onnx file to models/best.onnx
 ```
@@ -75,53 +82,82 @@ python app.py
 ```
 Open your browser and go to: **http://localhost:5000**
 
-## 📁 Project Structure
+---
+
+## 📁 Project Structure (Updated)
 
 ```
 KidneyStoneDetection/
-├── 📄 app.py                 # Main Flask application
-├── 📄 requirements.txt       # Python dependencies
+├── 📄 app.py                      # Main Flask application
+├── 📄 requirements.txt            # Python dependencies
 ├── 📁 models/
-│   └── best.onnx           # Your trained YOLOv11m model
+│   └── best.onnx                # YOLOv11m ONNX model
 ├── 📁 static/
-│   ├── uploads/            # Temporary upload storage
-│   └── results/            # Processed result images
+│   ├── 📁 css/
+│   │   └── style.css           # Global styles, dark/light variables
+│   ├── 📁 js/
+│   │   ├── theme.js            # Dark/light mode toggle
+│   │   ├── single.js           # Single image page logic
+│   │   └── batch.js            # Batch processing page logic
+│   ├── 📁 uploads/              # Temporary uploaded files
+│   └── 📁 results/              # Processed result images
 ├── 📁 templates/
-│   └── index.html          # Web interface
+│   ├── base.html               # Base template (header, theme toggle)
+│   ├── index.html              # Home page with two cards
+│   ├── single.html             # Single image detection page
+│   └── batch.html              # Batch processing page
 └── 📁 utils/
-    ├── detector.py         # YOLOv11m detection logic
-    └── helpers.py          # File handling utilities
+    ├── detector.py             # YOLOv11m detection logic
+    ├── batch_processor.py      # Batch processing (unchanged)
+    └── helpers.py              # File utilities
 ```
+
+---
 
 ## 🖥️ Usage
 
-### 1. Upload Image
-- Drag & drop any medical image (ultrasound/CT scan)
-- Supported formats: JPG, PNG, JPEG, BMP, TIFF
-- Maximum file size: 10MB
+### 🖼️ Single Image Detection
+1. On the **home page**, click **“Single Image Detection”**.
+2. **Drag & drop** an image or click to browse.
+3. The upload area disappears – **original image** appears, **Detect** button enables, **Upload New Image** button appears (top‑left).
+4. Click **“Detect Stones”**.
+   - A loader appears in the result column.
+   - After ~1‑2 seconds, the **result image** with bounding boxes appears.
+   - A **Download** button appears below the result.
+   - A **summary card** shows stone count, inference time, and average confidence.
+   - The **Detect button disappears** (prevents double processing).
+5. To analyse another image, click **“Upload New Image”** – the page resets to the upload state.
 
-### 2. Run Detection
-- Click "Detect Kidney Stones" button
-- Wait 1-2 seconds for processing
-- Real-time progress indicator
+### 📁 Batch Processing
+1. On the **home page**, click **“Batch Processing”**.
+2. Click **“Select a folder”** and choose a folder containing kidney stone images.
+   - Only images (JPG, PNG, BMP, TIFF) are accepted.
+   - Maximum **15 images** per batch – enforced.
+3. The folder name and total image count are displayed.
+4. Click **“Process All”**.
+   - Images are processed **sequentially** with a live counter.
+   - After completion, a **summary box** shows totals.
+   - All results are displayed in a responsive **grid**.
+5. Click **“Download All as ZIP”** – a ZIP file is generated containing every processed image (named with stone count). Your browser will prompt you where to save it.
 
-### 3. View Results
-- **Original vs Processed images** (side-by-side comparison)
-- **Stone count** and **confidence scores**
-- **Bounding boxes** around detected stones
-- **Download** processed image
+### 🌗 Theme Toggle
+- Click **“Dark Mode”** / **“Light Mode”** in the header.
+- Your preference is saved in `localStorage` and persists across sessions.
 
-![Interface Demo](https://via.placeholder.com/800x400/667eea/ffffff?text=Kidney+Stone+Detection+Interface)
+---
 
 ## 🔧 API Endpoints
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/` | GET | Main web interface |
-| `/predict` | POST | Upload image for detection |
+| `/` | GET | Home page with cards |
+| `/single` | GET | Single image detection page |
+| `/batch` | GET | Batch processing page |
+| `/predict` | POST | Upload single image, get detection result (JSON) |
+| `/batch/process` | POST | Upload multiple files, get batch results (JSON) |
 | `/health` | GET | Server health check |
 
-### Example API Response
+### Example `/predict` Response
 ```json
 {
   "success": true,
@@ -133,27 +169,29 @@ KidneyStoneDetection/
     }
   ],
   "stone_count": 1,
-  "inference_time": 1.2,
+  "inference_time": 1.24,
   "result_url": "/static/results/result_1234567890.jpg"
 }
 ```
 
+---
+
 ## ⚙️ Technical Details
 
 ### Model Specifications
-- **Architecture**: YOLOv11m (Medium variant)
-- **Input Size**: 640×640 pixels
-- **Classes**: Kidney stone detection only
+- **Architecture**: YOLOv11m (medium)
+- **Input size**: 640×640 pixels
+- **Format**: ONNX (CPU‑optimized)
 - **Performance**: 83.5% mAP50, 84.5% precision, 82.7% recall
-- **Format**: ONNX (optimized for CPU inference)
+- **Classes**: 1 (kidney stone)
 
-### Performance Metrics
+### Performance
 | Metric | Value |
 |--------|-------|
-| Model Load Time | 2-3 seconds (background thread) |
-| Inference Time | 1-2 seconds per image |
-| Memory Usage | ~500MB RAM |
-| Concurrent Users | 1-2 simultaneous (CPU) |
+| Model load time | 2‑3 seconds (background thread) |
+| Inference time | 1‑2 seconds per image (CPU) |
+| Max concurrent requests | 1‑2 (CPU bound) |
+| Batch size limit | 15 images (UI enforced) |
 
 ### System Requirements
 | Component | Minimum | Recommended |
@@ -163,113 +201,92 @@ KidneyStoneDetection/
 | Storage | 1GB free | 2GB free |
 | Browser | Chrome 90+ | Chrome 100+ |
 
+---
+
 ## 🛠️ Development
 
-### Running in Development Mode
+### Run in Debug Mode
 ```bash
-# For debugging
 python app.py
-# Access at: http://localhost:5000
+# Access at http://localhost:5000
 ```
 
-### Running in Production Mode
+### Run with Production Server (Waitress)
 ```bash
-# Using Waitress production server
 python app.py
-# Server runs on 4 threads automatically
+# Waitress serves on 0.0.0.0:5000 with 4 threads
 ```
 
-### Testing
+### Test Model Loading
 ```bash
-# Test model loading
 python -c "from utils.detector import detector; print('Model loaded:', detector.model_loaded)"
+```
 
-# Test API endpoint
+### Test API Health
+```bash
 curl http://localhost:5000/health
 ```
 
-## 📝 Notes & Disclaimer
+---
 
-### ⚠️ Important Notice
-This application is designed for **research and educational purposes only**. It should **NOT** be used for:
-- Medical diagnosis
-- Clinical decision making
+## 📝 Important Disclaimer
+
+⚠️ **This application is for research and educational purposes only.**  
+It is **NOT** a medical device and must **NOT** be used for:
+
+- Clinical diagnosis
 - Treatment planning
+- Patient management
 
-**Always consult with qualified medical professionals** for proper diagnosis and treatment.
+**Always consult qualified medical professionals** for proper diagnosis and treatment of kidney stones.
 
-### Model Limitations
-- Trained on specific dataset - may not generalize to all image types
-- Requires clear ultrasound/CT scan images
-- Works best with images containing visible kidney structures
-- May produce false positives/negatives
-
-### Future Enhancements
-- [ ] DICOM image format support
-- [ ] Batch processing for multiple images
-- [ ] User authentication system
-- [ ] Result history database
-- [ ] Docker containerization
+---
 
 ## 🤝 Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/improvement`)
-3. Commit changes (`git commit -am 'Add new feature'`)
-4. Push to branch (`git push origin feature/improvement`)
-5. Create Pull Request
+Contributions are welcome! Please follow these steps:
+
+1. Fork the repository.
+2. Create a feature branch (`git checkout -b feature/amazing-feature`).
+3. Commit your changes (`git commit -m 'Add amazing feature'`).
+4. Push to the branch (`git push origin feature/amazing-feature`).
+5. Open a Pull Request.
+
+---
 
 ## 📄 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
 
 ## 📞 Support
 
-For issues and questions:
-1. Check the [Troubleshooting](#-troubleshooting) section
-2. Open a GitHub Issue
-3. Contact the development team
+For issues, feature requests, or questions:
+- Open a [GitHub Issue](https://github.com/yourusername/kidney-stone-detection/issues)
+- Check the [Troubleshooting](#-troubleshooting) section
 
 ---
 
 <div align="center">
 
-**Made with ❤️ for Medical Research**
+**Made with ❤️ for medical AI research**
 
-[Report Bug](https://github.com/yourusername/kidney-stone-detection/issues) • [Request Feature](https://github.com/yourusername/kidney-stone-detection/issues) • [⭐ Star this Project](https://github.com/yourusername/kidney-stone-detection)
+[⭐ Star this Project](https://github.com/yourusername/kidney-stone-detection) • [Report Bug](https://github.com/yourusername/kidney-stone-detection/issues) • [Request Feature](https://github.com/yourusername/kidney-stone-detection/issues)
 
 </div>
 
-## 🐛 Troubleshooting
+---
 
-### Common Issues
+## 🐛 Troubleshooting
 
 | Issue | Solution |
 |-------|----------|
-| "Model not loaded" error | Wait 5 seconds for background loading, check `models/best.onnx` exists |
-| "Invalid file type" error | Use only JPG, PNG, JPEG, BMP, TIFF formats |
-| "Image too large" error | Resize image to under 10MB |
-| Slow inference | Close other applications to free CPU resources |
-| No detections | Try adjusting confidence threshold in `detector.py` |
+| **Model not loaded** | Wait 5 seconds for background loading. Ensure `models/best.onnx` exists. |
+| **“Invalid file type”** | Use only JPG, PNG, BMP, TIFF. |
+| **“File too large”** | Image must be under 10MB. |
+| **Batch folder not working** | Use a folder with at least one valid image. Max 15 images. |
+| **Download ZIP not working** | Check browser pop‑up blocker. Try Chrome/Firefox. |
+| **Dark mode resets** | Clear browser localStorage for the site. |
 
-### Debug Commands
-```bash
-# Check Python version
-python --version
 
-# Check package versions
-python -c "import ultralytics; print('Ultralytics:', ultralytics.__version__)"
-
-# Test model directly
-python -c "from ultralytics import YOLO; model = YOLO('models/best.onnx'); print('Model loaded')"
-```
-
-### Performance Tips
-1. **For faster inference**: Close background applications
-2. **For better accuracy**: Use clear, high-contrast images
-3. **For batch processing**: Process images one at a time
-4. **For development**: Use Chrome/Firefox developer tools
-
----
-
-**🎯 Remember**: This tool assists research but doesn't replace medical professionals. Always verify results with expert analysis.

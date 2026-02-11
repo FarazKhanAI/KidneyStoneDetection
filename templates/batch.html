@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Batch Processing - Kidney Stone Detection</title>
     <style>
+        /* ---- (CSS unchanged, same as original) ---- */
         * {
             margin: 0;
             padding: 0;
@@ -45,37 +46,22 @@
             text-decoration: underline;
         }
         
-        .upload-area {
-            border: 3px dashed #3498db;
+        .folder-select-area {
+            background: #f8f9fa;
+            border: 2px solid #3498db;
             border-radius: 10px;
             padding: 40px;
             text-align: center;
             margin-bottom: 20px;
-            cursor: pointer;
-            transition: all 0.3s;
         }
         
-        .upload-area:hover {
-            border-color: #2980b9;
-            background: #f8f9fa;
-        }
-        
-        .upload-area.dragover {
-            border-color: #27ae60;
-            background: #e8f6f3;
-        }
-        
-        .upload-icon {
+        .folder-icon {
             font-size: 48px;
             color: #3498db;
             margin-bottom: 15px;
         }
         
-        #fileInput {
-            display: none;
-        }
-        
-        .browse-btn {
+        .select-folder-btn {
             background: #3498db;
             color: white;
             border: none;
@@ -86,31 +72,20 @@
             margin-top: 15px;
         }
         
-        .browse-btn:hover {
+        .select-folder-btn:hover {
             background: #2980b9;
         }
         
-        .selected-files {
+        #fileInput {
+            display: none;
+        }
+        
+        .selected-info {
             margin-top: 20px;
-            max-height: 200px;
-            overflow-y: auto;
-        }
-        
-        .file-item {
-            padding: 10px;
-            background: #f8f9fa;
+            padding: 15px;
+            background: #e8f4fd;
             border-radius: 5px;
-            margin-bottom: 5px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .file-name {
-            flex: 1;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
+            display: none;
         }
         
         .process-btn {
@@ -123,7 +98,7 @@
             cursor: pointer;
             display: block;
             margin: 20px auto;
-            width: 200px;
+            width: 250px;
         }
         
         .process-btn:hover:not(:disabled) {
@@ -247,38 +222,35 @@
             margin-top: 20px;
             display: none;
         }
-        
-        .no-images {
-            text-align: center;
-            padding: 40px;
-            color: #7f8c8d;
-            font-style: italic;
-        }
     </style>
 </head>
 <body>
     <div class="container">
         <a href="/" class="back-link">← Back to Single Image Detection</a>
         
-        <h1>📁 Batch Image Processing</h1>
+        <h1>📁 Batch Processing – Select Folder</h1>
         <p style="color: #7f8c8d; margin-bottom: 30px;">
-            Upload multiple kidney stone images at once and get results for all of them.
+            Choose a folder containing kidney stone images (JPG, PNG, BMP, TIFF). 
+            All images inside the folder will be processed.
         </p>
         
-        <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
-            <div class="upload-icon">📁</div>
-            <div style="font-size: 1.2rem; margin-bottom: 10px;">Drag & drop multiple kidney stone images here</div>
-            <div style="margin-bottom: 15px;">or</div>
-            <button class="browse-btn">Select Images</button>
-            <input type="file" id="fileInput" accept="image/*" multiple>
+        <!-- Folder selection area (no drag-drop) -->
+        <div class="folder-select-area">
+            <div class="folder-icon">📂</div>
+            <div style="font-size: 1.2rem; margin-bottom: 10px;">Select a folder with medical images</div>
+            <button class="select-folder-btn" onclick="document.getElementById('fileInput').click()">
+                Choose Folder
+            </button>
+            <input type="file" id="fileInput" webkitdirectory directory multiple accept="image/*">
         </div>
         
-        <div class="selected-files" id="selectedFiles">
-            <!-- Selected files will appear here -->
+        <!-- Display selected folder info -->
+        <div class="selected-info" id="selectedInfo">
+            <span id="folderName"></span>
         </div>
         
         <button class="process-btn" id="processBtn" onclick="processBatch()" disabled>
-            🔍 Process All Images
+            🔍 Process All Images in Folder
         </button>
         
         <div class="loader" id="loader">
@@ -291,88 +263,55 @@
         <div class="results-section" id="resultsSection">
             <h2 style="margin-bottom: 20px;">📊 Batch Results</h2>
             
-            <div class="summary-box" id="summaryBox">
-                <!-- Summary will be filled here -->
-            </div>
+            <div class="summary-box" id="summaryBox"></div>
             
             <h3 style="margin-bottom: 15px;">🖼️ Processed Images</h3>
-            <div class="image-grid" id="imageGrid">
-                <!-- Images will be displayed here -->
-            </div>
+            <div class="image-grid" id="imageGrid"></div>
         </div>
     </div>
 
     <script>
         let selectedFiles = [];
         
-        // Drag and drop handling
-        const uploadArea = document.getElementById('uploadArea');
         const fileInput = document.getElementById('fileInput');
         
-        uploadArea.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            uploadArea.classList.add('dragover');
-        });
-        
-        uploadArea.addEventListener('dragleave', () => {
-            uploadArea.classList.remove('dragover');
-        });
-        
-        uploadArea.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadArea.classList.remove('dragover');
-            
-            if (e.dataTransfer.files.length) {
-                handleFiles(e.dataTransfer.files);
-            }
-        });
-        
-        fileInput.addEventListener('change', (e) => {
+        // Handle folder selection
+        fileInput.addEventListener('change', function(e) {
             if (e.target.files.length) {
-                handleFiles(e.target.files);
+                handleFolder(e.target.files);
             }
         });
         
-        function handleFiles(files) {
-            // Clear previous files
-            selectedFiles = [];
+        function handleFolder(fileList) {
+            // Filter only image files
+            selectedFiles = Array.from(fileList).filter(file => 
+                file.type.startsWith('image/')
+            );
             
-            // Add new files
-            for (let i = 0; i < files.length; i++) {
-                const file = files[i];
-                if (file.type.startsWith('image/')) {
-                    selectedFiles.push(file);
-                }
+            // Display folder info
+            const selectedInfo = document.getElementById('selectedInfo');
+            if (selectedFiles.length > 0) {
+                // Extract folder name from the path of the first file (webkitRelativePath)
+                let folderPath = selectedFiles[0].webkitRelativePath;
+                let folderName = folderPath.split('/')[0] + '/'; // first part is the folder name
+                
+                document.getElementById('folderName').innerHTML = `
+                    <strong>📁 ${folderName}</strong><br>
+                    ${selectedFiles.length} image(s) found
+                `;
+                selectedInfo.style.display = 'block';
+                
+                // Enable process button
+                document.getElementById('processBtn').disabled = false;
+            } else {
+                selectedInfo.style.display = 'none';
+                document.getElementById('processBtn').disabled = true;
+                showError('No valid image files found in the selected folder.');
             }
-            
-            updateSelectedFilesDisplay();
-            
-            // Enable/disable process button
-            document.getElementById('processBtn').disabled = selectedFiles.length === 0;
             
             // Hide previous results
             document.getElementById('resultsSection').style.display = 'none';
             hideError();
-        }
-        
-        function updateSelectedFilesDisplay() {
-            const container = document.getElementById('selectedFiles');
-            container.innerHTML = '';
-            
-            if (selectedFiles.length === 0) {
-                container.innerHTML = '<div class="no-images">No images selected</div>';
-                return;
-            }
-            
-            selectedFiles.forEach((file, index) => {
-                const div = document.createElement('div');
-                div.className = 'file-item';
-                div.innerHTML = `
-                    <span class="file-name">${file.name}</span>
-                    <span style="color: #7f8c8d; font-size: 14px;">${(file.size / 1024).toFixed(1)} KB</span>
-                `;
-                container.appendChild(div);
-            });
         }
         
         async function processBatch() {
@@ -402,7 +341,6 @@
                 } else {
                     showError(result.error || 'Batch processing failed');
                 }
-                
             } catch (error) {
                 showError('Network error. Please try again.');
             } finally {
@@ -412,7 +350,7 @@
         }
         
         function displayResults(result) {
-            // Update summary
+            // Update summary (same as original)
             const summary = result.summary;
             const summaryBox = document.getElementById('summaryBox');
             summaryBox.innerHTML = `
@@ -442,11 +380,11 @@
                 </div>
             `;
             
-            // Display images
+            // Display image cards (same as original)
             const imageGrid = document.getElementById('imageGrid');
             imageGrid.innerHTML = '';
             
-            result.results.forEach((imgResult, index) => {
+            result.results.forEach((imgResult) => {
                 const card = document.createElement('div');
                 card.className = 'image-card';
                 
@@ -487,13 +425,9 @@
                 imageGrid.appendChild(card);
             });
             
-            // Show results section
+            // Show results
             document.getElementById('resultsSection').style.display = 'block';
-            
-            // Scroll to results
-            document.getElementById('resultsSection').scrollIntoView({
-                behavior: 'smooth'
-            });
+            document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
         }
         
         function showError(message) {
@@ -504,9 +438,6 @@
         function hideError() {
             document.getElementById('errorBox').style.display = 'none';
         }
-        
-        // Initialize
-        updateSelectedFilesDisplay();
     </script>
 </body>
 </html>

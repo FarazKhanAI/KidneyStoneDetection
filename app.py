@@ -2,7 +2,7 @@
 Simple Flask Kidney Stone Detection API
 Fast, reliable, and matches Colab accuracy
 """
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, redirect, render_template, request, jsonify, url_for
 import os
 from utils.detector import detector
 from utils.helpers import allowed_file, generate_unique_filename, clean_old_files
@@ -76,10 +76,14 @@ def health():
     })
 
 
+@app.route('/single')
+def single_page():
+    """Render single image detection page"""
+    return render_template('single.html')
 
-@app.route('/batch', methods=['GET'])
+@app.route('/batch')
 def batch_page():
-    """Show batch processing page"""
+    """Render batch processing page"""
     return render_template('batch.html')
 
 @app.route('/batch/process', methods=['POST'])
@@ -136,6 +140,8 @@ def batch_process():
             "success": False,
             "error": str(e)
         }), 500
+
+ 
 
 
 if __name__ == '__main__':

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Single Image Detection{% endblock %}
+
+{% block content %}
+<a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+
+<h2 style="margin-bottom: 20px;">🔍 Single Image Detection</h2>
+
+<div style="display: flex; gap: 30px; flex-wrap: wrap;">
+    <!-- Left: Upload & Controls -->
+    <div style="flex: 1; min-width: 300px;">
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📷</div>
+            <div style="font-size: 1.2rem; margin-bottom: 10px;">Drag & drop or click to upload</div>
+            <div style="color: var(--text-secondary);">JPG, PNG, BMP, TIFF (max 10MB)</div>
+            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+        </div>
+        <div id="selectedInfo" class="info-box" style="display: none;"></div>
+        <button class="btn btn-primary" id="processBtn" style="width: 100%; margin-top: 20px;" disabled>🔬 Detect Stones</button>
+        <div id="loader" style="display: none; text-align: center; margin-top: 20px;">
+            <div class="spinner"></div>
+            <div style="margin-top: 10px;">Processing image...</div>
+        </div>
+        <div id="errorBox" class="error-box"></div>
+    </div>
+
+    <!-- Right: Preview & Result -->
+    <div style="flex: 1; min-width: 300px;">
+        <div class="image-preview">
+            <div class="image-box">
+                <div style="margin-bottom: 10px; color: var(--text-secondary);">Original</div>
+                <img id="originalImg" src="#" alt="Original" style="display: none;">
+            </div>
+            <div class="image-box">
+                <div style="margin-bottom: 10px; color: var(--text-secondary);">Result</div>
+                <img id="resultImg" src="#" alt="Result" style="display: none;">
+                <a id="downloadBtn" href="#" download="kidney_stone_result.jpg" style="display: none; margin-top: 10px;" class="btn btn-primary">⬇ Download Result</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/single.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Kidney Stone Detection{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_styles %}{% endblock %}
+    <!-- JSZip for batch download -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header with centered title and theme toggle -->
+        <div class="header">
+            <h1>🧬 Kidney Stone Detection</h1>
+            <div class="theme-toggle" id="themeToggle">
+                <span>🌙</span> Dark Mode
+            </div>
+        </div>
+
+        <!-- Main content -->
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Global theme script -->
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

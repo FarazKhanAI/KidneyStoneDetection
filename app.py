@@ -6,6 +6,8 @@ from flask import Flask, render_template, request, jsonify
 import os
 from utils.detector import detector
 from utils.helpers import allowed_file, generate_unique_filename, clean_old_files
+from utils.batch_processor import batch_processor
+
 
 # Initialize Flask app
 app = Flask(__name__)
@@ -72,6 +74,68 @@ def health():
         'model_loaded': detector.model_loaded,
         'model_name': detector.model_name
     })
+
+
+
+@app.route('/batch', methods=['GET'])
+def batch_page():
+    """Show batch processing page"""
+    return render_template('batch.html')
+
+@app.route('/batch/process', methods=['POST'])
+def batch_process():
+    """
+    Process multiple images from uploaded files
+    """
+    try:
+        # Check if files were uploaded
+        if 'files' not in request.files:
+            return jsonify({
+                "success": False,
+                "error": "No files uploaded"
+            }), 400
+        
+        files = request.files.getlist('files')
+        
+        if not files or files[0].filename == '':
+            return jsonify({
+                "success": False,
+                "error": "No files selected"
+            }), 400
+        
+        # Save files temporarily
+        temp_files = []
+        for file in files:
+            if allowed_file(file.filename):
+                # Save file temporarily
+                filename = generate_unique_filename(file.filename)
+                upload_path = os.path.join('static', 'uploads', filename)
+                file.save(upload_path)
+                temp_files.append(upload_path)
+        
+        if not temp_files:
+            return jsonify({
+                "success": False,
+                "error": "No valid image files"
+            }), 400
+        
+        # Process all images
+        result = batch_processor.process_images(temp_files)
+        
+        # Clean up temp files
+        for temp_file in temp_files:
+            try:
+                os.remove(temp_file)
+            except:
+                pass
+        
+        return jsonify(result)
+        
+    except Exception as e:
+        return jsonify({
+            "success": False,
+            "error": str(e)
+        }), 500
 
 
 if __name__ == '__main__':

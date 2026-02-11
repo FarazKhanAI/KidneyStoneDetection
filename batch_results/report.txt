@@ -1,0 +1,66 @@
+============================================================
+KIDNEY STONE DETECTION - BATCH PROCESSING REPORT
+============================================================
+
+Generated on: 2026-02-11 10:35:06
+
+SUMMARY:
+----------------------------------------
+Total images processed: 7
+Successfully processed: 7
+Failed: 0
+Total stones detected: 14
+Total processing time: 8.58s
+Average time per image: 1.23s
+
+DETAILED RESULTS:
+----------------------------------------
+
+1. Normal-707-_jpg.rf.e4af5c251df532d594a67ac7ed1fd66d.jpg
+   Status:  Success
+   Stones found: 0
+   Processing time: 1.71s
+
+2. Normal-877-_jpg.rf.7230eb93d2f45a1c61bed7b9c0ff443c.jpg
+   Status:  Success
+   Stones found: 0
+   Processing time: 1.085s
+
+3. Normal-944-_jpg.rf.a91fc15d08289ad60dd3ddcc657959a2.jpg
+   Status:  Success
+   Stones found: 0
+   Processing time: 1.035s
+
+4. STONE-1020-_jpg.rf.2f33a14c942b62f91a254da73e14b69f.jpg
+   Status:  Success
+   Stones found: 1
+   Processing time: 1.031s
+   Stone 1: Confidence 0.65, BBox [360, 350, 388, 382]
+
+5. STONE-1050-_jpg.rf.9928b6d97cb64a9d5033984279fcde8c.jpg
+   Status:  Success
+   Stones found: 3
+   Processing time: 1.08s
+   Stone 1: Confidence 0.82, BBox [376, 336, 401, 359]
+   Stone 2: Confidence 0.78, BBox [394, 357, 410, 374]
+   Stone 3: Confidence 0.68, BBox [404, 336, 416, 350]
+
+6. STONE-1468-_JPG.rf.e3bfef1f818bf765b40f46d2d211bf91.jpg
+   Status:  Success
+   Stones found: 9
+   Processing time: 1.225s
+   Stone 1: Confidence 0.69, BBox [226, 176, 232, 185]
+   Stone 2: Confidence 0.64, BBox [232, 220, 239, 228]
+   Stone 3: Confidence 0.61, BBox [376, 217, 381, 223]
+   Stone 4: Confidence 0.60, BBox [384, 181, 389, 189]
+   Stone 5: Confidence 0.58, BBox [245, 222, 252, 228]
+   Stone 6: Confidence 0.56, BBox [222, 203, 228, 209]
+   Stone 7: Confidence 0.50, BBox [369, 219, 375, 227]
+   Stone 8: Confidence 0.43, BBox [385, 188, 390, 196]
+   Stone 9: Confidence 0.40, BBox [243, 226, 248, 232]
+
+7. STONE-149-_jpg.rf.07dfb9c226243b040f44d07f3cb59c73.jpg
+   Status:  Success
+   Stones found: 1
+   Processing time: 1.005s
+   Stone 1: Confidence 0.67, BBox [388, 245, 397, 257]

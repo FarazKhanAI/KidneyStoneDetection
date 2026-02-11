@@ -1,0 +1,249 @@
+{
+  "summary": {
+    "total_images": 7,
+    "successful": 7,
+    "failed": 0,
+    "total_stones": 14,
+    "processing_time": 8.58,
+    "avg_time_per_image": 1.23,
+    "output_directory": "batch_results",
+    "timestamp": "2026-02-11T10:35:06.999086"
+  },
+  "results": [
+    {
+      "success": true,
+      "detections": [],
+      "stone_count": 0,
+      "result_path": "static\\results\\result_1770788100.jpg",
+      "result_url": "/static/results/result_1770788100.jpg",
+      "original_url": "/static/uploads/Normal-707-_jpg.rf.e4af5c251df532d594a67ac7ed1fd66d.jpg",
+      "inference_time": 1.71,
+      "message": "Found 0 kidney stone(s)",
+      "batch_result_path": "batch_results\\batch_001_Normal-707-_jpg.rf.e4af5c251df532d594a67ac7ed1fd66d.jpg",
+      "batch_result_url": "/batch_results/batch_001_Normal-707-_jpg.rf.e4af5c251df532d594a67ac7ed1fd66d.jpg",
+      "original_filename": "Normal-707-_jpg.rf.e4af5c251df532d594a67ac7ed1fd66d.jpg"
+    },
+    {
+      "success": true,
+      "detections": [],
+      "stone_count": 0,
+      "result_path": "static\\results\\result_1770788101.jpg",
+      "result_url": "/static/results/result_1770788101.jpg",
+      "original_url": "/static/uploads/Normal-877-_jpg.rf.7230eb93d2f45a1c61bed7b9c0ff443c.jpg",
+      "inference_time": 1.085,
+      "message": "Found 0 kidney stone(s)",
+      "batch_result_path": "batch_results\\batch_002_Normal-877-_jpg.rf.7230eb93d2f45a1c61bed7b9c0ff443c.jpg",
+      "batch_result_url": "/batch_results/batch_002_Normal-877-_jpg.rf.7230eb93d2f45a1c61bed7b9c0ff443c.jpg",
+      "original_filename": "Normal-877-_jpg.rf.7230eb93d2f45a1c61bed7b9c0ff443c.jpg"
+    },
+    {
+      "success": true,
+      "detections": [],
+      "stone_count": 0,
+      "result_path": "static\\results\\result_1770788102.jpg",
+      "result_url": "/static/results/result_1770788102.jpg",
+      "original_url": "/static/uploads/Normal-944-_jpg.rf.a91fc15d08289ad60dd3ddcc657959a2.jpg",
+      "inference_time": 1.035,
+      "message": "Found 0 kidney stone(s)",
+      "batch_result_path": "batch_results\\batch_003_Normal-944-_jpg.rf.a91fc15d08289ad60dd3ddcc657959a2.jpg",
+      "batch_result_url": "/batch_results/batch_003_Normal-944-_jpg.rf.a91fc15d08289ad60dd3ddcc657959a2.jpg",
+      "original_filename": "Normal-944-_jpg.rf.a91fc15d08289ad60dd3ddcc657959a2.jpg"
+    },
+    {
+      "success": true,
+      "detections": [
+        {
+          "bbox": [
+            360,
+            350,
+            388,
+            382
+          ],
+          "confidence": 0.650397539138794,
+          "class_name": "kidney_stone"
+        }
+      ],
+      "stone_count": 1,
+      "result_path": "static\\results\\result_1770788103.jpg",
+      "result_url": "/static/results/result_1770788103.jpg",
+      "original_url": "/static/uploads/STONE-1020-_jpg.rf.2f33a14c942b62f91a254da73e14b69f.jpg",
+      "inference_time": 1.031,
+      "message": "Found 1 kidney stone(s)",
+      "batch_result_path": "batch_results\\batch_004_STONE-1020-_jpg.rf.2f33a14c942b62f91a254da73e14b69f.jpg",
+      "batch_result_url": "/batch_results/batch_004_STONE-1020-_jpg.rf.2f33a14c942b62f91a254da73e14b69f.jpg",
+      "original_filename": "STONE-1020-_jpg.rf.2f33a14c942b62f91a254da73e14b69f.jpg"
+    },
+    {
+      "success": true,
+      "detections": [
+        {
+          "bbox": [
+            376,
+            336,
+            401,
+            359
+          ],
+          "confidence": 0.8232186436653137,
+          "class_name": "kidney_stone"
+        },
+        {
+          "bbox": [
+            394,
+            357,
+            410,
+            374
+          ],
+          "confidence": 0.7764576077461243,
+          "class_name": "kidney_stone"
+        },
+        {
+          "bbox": [
+            404,
+            336,
+            416,
+            350
+          ],
+          "confidence": 0.6818932890892029,
+          "class_name": "kidney_stone"
+        }
+      ],
+      "stone_count": 3,
+      "result_path": "static\\results\\result_1770788104.jpg",
+      "result_url": "/static/results/result_1770788104.jpg",
+      "original_url": "/static/uploads/STONE-1050-_jpg.rf.9928b6d97cb64a9d5033984279fcde8c.jpg",
+      "inference_time": 1.08,
+      "message": "Found 3 kidney stone(s)",
+      "batch_result_path": "batch_results\\batch_005_STONE-1050-_jpg.rf.9928b6d97cb64a9d5033984279fcde8c.jpg",
+      "batch_result_url": "/batch_results/batch_005_STONE-1050-_jpg.rf.9928b6d97cb64a9d5033984279fcde8c.jpg",
+      "original_filename": "STONE-1050-_jpg.rf.9928b6d97cb64a9d5033984279fcde8c.jpg"
+    },
+    {
+      "success": true,
+      "detections": [
+        {
+          "bbox": [
+            226,
+            176,
+            232,
+            185
+          ],
+          "confidence": 0.6935827732086182,
+          "class_name": "kidney_stone"
+        },
+        {
+          "bbox": [
+            232,
+            220,
+            239,
+            228
+          ],
+          "confidence": 0.6385020613670349,
+          "class_name": "kidney_stone"
+        },
+        {
+          "bbox": [
+            376,
+            217,
+            381,
+            223
+          ],
+          "confidence": 0.6145378947257996,
+          "class_name": "kidney_stone"
+        },
+        {
+          "bbox": [
+            384,
+            181,
+            389,
+            189
+          ],
+          "confidence": 0.5999208092689514,
+          "class_name": "kidney_stone"
+        },
+        {
+          "bbox": [
+            245,
+            222,
+            252,
+            228
+          ],
+          "confidence": 0.5805836915969849,
+          "class_name": "kidney_stone"
+        },
+        {
+          "bbox": [
+            222,
+            203,
+            228,
+            209
+          ],
+          "confidence": 0.5583032369613647,
+          "class_name": "kidney_stone"
+        },
+        {
+          "bbox": [
+            369,
+            219,
+            375,
+            227
+          ],
+          "confidence": 0.4989190101623535,
+          "class_name": "kidney_stone"
+        },
+        {
+          "bbox": [
+            385,
+            188,
+            390,
+            196
+          ],
+          "confidence": 0.42728468775749207,
+          "class_name": "kidney_stone"
+        },
+        {
+          "bbox": [
+            243,
+            226,
+            248,
+            232
+          ],
+          "confidence": 0.3966124653816223,
+          "class_name": "kidney_stone"
+        }
+      ],
+      "stone_count": 9,
+      "result_path": "static\\results\\result_1770788105.jpg",
+      "result_url": "/static/results/result_1770788105.jpg",
+      "original_url": "/static/uploads/STONE-1468-_JPG.rf.e3bfef1f818bf765b40f46d2d211bf91.jpg",
+      "inference_time": 1.225,
+      "message": "Found 9 kidney stone(s)",
+      "batch_result_path": "batch_results\\batch_006_STONE-1468-_JPG.rf.e3bfef1f818bf765b40f46d2d211bf91.jpg",
+      "batch_result_url": "/batch_results/batch_006_STONE-1468-_JPG.rf.e3bfef1f818bf765b40f46d2d211bf91.jpg",
+      "original_filename": "STONE-1468-_JPG.rf.e3bfef1f818bf765b40f46d2d211bf91.jpg"
+    },
+    {
+      "success": true,
+      "detections": [
+        {
+          "bbox": [
+            388,
+            245,
+            397,
+            257
+          ],
+          "confidence": 0.6667100787162781,
+          "class_name": "kidney_stone"
+        }
+      ],
+      "stone_count": 1,
+      "result_path": "static\\results\\result_1770788106.jpg",
+      "result_url": "/static/results/result_1770788106.jpg",
+      "original_url": "/static/uploads/STONE-149-_jpg.rf.07dfb9c226243b040f44d07f3cb59c73.jpg",
+      "inference_time": 1.005,
+      "message": "Found 1 kidney stone(s)",
+      "batch_result_path": "batch_results\\batch_007_STONE-149-_jpg.rf.07dfb9c226243b040f44d07f3cb59c73.jpg",
+      "batch_result_url": "/batch_results/batch_007_STONE-149-_jpg.rf.07dfb9c226243b040f44d07f3cb59c73.jpg",
+      "original_filename": "STONE-149-_jpg.rf.07dfb9c226243b040f44d07f3cb59c73.jpg"
+    }
+  ]
+}

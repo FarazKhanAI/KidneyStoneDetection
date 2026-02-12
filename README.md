@@ -148,4 +148,3 @@ MIT © FarazKhanAI
   <a href="#-quick-start">⚡ Quick Start</a> ·
   <a href="#-disclaimer">⚠️ Disclaimer</a>
 </div>
-```

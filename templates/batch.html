@@ -3,42 +3,69 @@
 {% block title %}Batch Processing{% endblock %}
 
 {% block content %}
-<a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+<!-- Top bar: "Upload New Folder" button (hidden initially) -->
+<div style="display: flex; justify-content: flex-start; margin-bottom: 20px;">
+    <button id="resetBtn" class="btn btn-outline" style="display: none; align-items: center; gap: 8px;">
+        <span style="font-size: 1.2rem;">📤</span> Upload New Folder
+    </button>
+</div>
 
-<h2 style="margin-bottom: 20px;">📁 Batch Processing (max 15 images)</h2>
-
-<div style="display: flex; gap: 30px; flex-wrap: wrap;">
-    <!-- Left: Folder selection & controls -->
-    <div style="flex: 1; min-width: 300px;">
-        <div class="upload-area" id="folderArea">
-            <div class="upload-icon">📂</div>
-            <div style="font-size: 1.2rem; margin-bottom: 10px;">Select a folder with kidney stone images</div>
-            <div style="color: var(--text-secondary);">JPG, PNG, BMP, TIFF (max 15 images)</div>
-            <input type="file" id="folderInput" webkitdirectory directory multiple accept="image/*" style="display: none;">
-        </div>
-        <div id="folderInfo" class="info-box" style="display: none;">
-            <div id="folderPath" style="font-weight: bold; margin-bottom: 5px;"></div>
-            <div id="imageCount"></div>
-        </div>
-        <button class="btn btn-primary" id="processBatchBtn" style="width: 100%; margin-top: 20px;" disabled>🚀 Process All</button>
-        <div id="batchLoader" style="display: none; text-align: center; margin-top: 20px;">
-            <div class="spinner"></div>
-            <div id="progressText" style="margin-top: 10px;">0 / 0 images processed</div>
-        </div>
-        <div id="batchError" class="error-box"></div>
+<!-- === UPLOAD SECTION (visible initially, centered) === -->
+<div id="uploadSection" style="display: block;">
+    <!-- Go to Home button – only visible in upload section -->
+    <div style="text-align: left; margin-bottom: 15px;">
+        <a href="{{ url_for('home') }}" class="btn btn-outline" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+            <span style="font-size: 1.2rem;">🏠</span> Go to Home
+        </a>
     </div>
 
-    <!-- Right: Results -->
-    <div style="flex: 1; min-width: 300px;">
-        <div id="resultsArea" style="display: none;">
-            <h3 style="margin-bottom: 15px;">📊 Summary</h3>
-            <div id="summaryBox" class="info-box"></div>
-            <h3 style="margin: 25px 0 15px;">🖼️ Processed Images</h3>
-            <div class="grid" id="imageGrid"></div>
-            <button id="downloadAllBtn" class="btn btn-primary" style="margin-top: 25px; width: 100%;" disabled>⬇ Download All as ZIP</button>
-        </div>
+    <h2 style="margin-bottom: 20px; text-align: center;">📁 Batch Processing (max 15 images)</h2>
+
+    <div class="upload-area" id="folderArea" style="max-width: 600px; margin: 0 auto;">
+        <div class="upload-icon">📂</div>
+        <div style="font-size: 1.2rem; margin-bottom: 10px;">Select a folder with kidney stone images</div>
+        <div style="color: var(--text-secondary);">JPG, PNG, BMP, TIFF (max 15 images)</div>
+        <input type="file" id="folderInput" webkitdirectory directory multiple accept="image/*" style="display: none;">
+    </div>
+    <div id="uploadError" class="error-box" style="max-width: 600px; margin: 15px auto 0;"></div>
+</div>
+
+<!-- === PREVIEW SECTION (hidden until folder selected) === -->
+<div id="previewSection" style="display: none;">
+    <h2 style="margin-bottom: 20px; text-align: center;">📂 Selected Images</h2>
+    <div id="previewGrid" class="grid" style="margin-bottom: 30px;">
+        <!-- Thumbnails will be injected here -->
+    </div>
+    <!-- Process Button -->
+    <div style="text-align: center; margin: 20px 0;">
+        <button id="processBtn" class="btn btn-primary" style="padding: 14px 48px; font-size: 1.1rem;">🚀 Process All</button>
     </div>
 </div>
+
+<!-- === RESULTS SECTION (hidden until processing starts) === -->
+<div id="resultsSection" style="display: none;">
+    <!-- Download button – top right of results area -->
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 20px;">
+        <button id="downloadAllBtn" class="btn btn-primary" style="display: none; align-items: center; gap: 8px;" disabled>
+            ⬇ Download All as ZIP
+        </button>
+    </div>
+
+    <!-- Progress indicator -->
+    <div id="progressArea" style="display: none; text-align: center; margin-bottom: 30px;">
+        <div class="spinner" style="margin: 0 auto;"></div>
+        <div id="progressText" style="margin-top: 15px; color: var(--text-secondary); font-size: 1.1rem;">
+            Processing 0 / 0 images...
+        </div>
+    </div>
+
+    <!-- Results grid with per‑image summary -->
+    <h2 style="margin-bottom: 20px; text-align: center;">📊 Processed Images</h2>
+    <div id="resultsGrid" class="grid"></div>
+</div>
+
+<!-- Global error box (for API errors) -->
+<div id="apiError" class="error-box" style="max-width: 600px; margin: 20px auto 0; display: none;"></div>
 {% endblock %}
 
 {% block scripts %}

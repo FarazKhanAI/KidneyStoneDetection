@@ -7,16 +7,16 @@
     --text-secondary: #475569;
     --accent-primary: #0284C7;
     --accent-warning: #E11D48;
-    --border-color: #E2E8F0;
+    --border-color: #0b0c0e;
     --shadow: 0 10px 30px rgba(0,0,0,0.05);
 }
 
 body.dark-mode {
     --bg-body: #0A0E14;
-    --bg-surface: #161B22;
+    --bg-surface: #0A0E14;
     --text-primary: #F0F4F8;
     --text-secondary: #94A3B8;
-    --accent-primary: #00F2FE;
+    --accent-primary: #0b5155;
     --accent-warning: #FF6B6B;
     --border-color: #2D3748;
     --shadow: 0 10px 30px rgba(0,0,0,0.3);

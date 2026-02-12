@@ -141,6 +141,16 @@ def batch_process():
             "error": str(e)
         }), 500
 
+
+@app.route('/about')
+def about():
+    """About page"""
+    return render_template('about.html')
+
+@app.route('/help')
+def help():
+    """Help / How to use page"""
+    return render_template('help.html')
  
 
 

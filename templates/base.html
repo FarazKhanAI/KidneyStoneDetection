@@ -21,6 +21,38 @@
 
         <!-- Main content -->
         {% block content %}{% endblock %}
+
+        <!-- === FOOTER – Two columns === -->
+        <footer class="footer">
+            <div class="footer-column">
+                <h4>✨ Features</h4>
+                <ul>
+                    <li>
+                        <a href="{{ url_for('about') }}">
+                            <span>ℹ️</span> About
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ url_for('help') }}">
+                            <span>📘</span> How to Use
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>🔗 Links</h4>
+                <ul>
+                    <li>
+                        <a href="https://github.com/FarazKhanAI/KidneyStoneDetection.git" target="_blank" rel="noopener noreferrer">
+                            <span>🐙</span> GitHub Repository
+                        </a>
+                    </l>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Kidney Stone Detection Done by UEAS student - Research & Educational Purpose
+            </div>
+        </footer>
     </div>
 
     <!-- Global theme script -->
@@ -28,3 +60,15 @@
     {% block scripts %}{% endblock %}
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+

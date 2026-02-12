@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}About – Kidney Stone Detection{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto; padding: 20px 0;">
+    <!-- Back to Home button -->
+    <div style="text-align: left; margin-bottom: 20px;">
+        <a href="{{ url_for('home') }}" class="btn btn-outline" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+            <span style="font-size: 1.2rem;">←</span> Back to Home
+        </a>
+    </div>
+
+    <h1 style="text-align: center; margin-bottom: 30px;">ℹ️ About This Project</h1>
+    
+    <div style="background: var(--bg-surface); border-radius: 20px; padding: 30px; box-shadow: var(--shadow);">
+        <p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px;">
+            The <strong>Kidney Stone Detection Web Application</strong> is an academic research tool that uses a 
+            <strong>YOLOv11m deep learning model</strong> to identify kidney stones in medical ultrasound and CT scan images.
+        </p>
+        
+        <h3 style="margin: 30px 0 15px; color: var(--text-primary);">🎯 Purpose</h3>
+        <p style="margin-bottom: 20px;">
+            To provide a fast, accessible, and accurate proof‑of‑concept for AI‑assisted kidney stone detection. 
+            The application is designed for researchers, students, and medical professionals to explore the potential 
+            of computer vision in nephrology.
+        </p>
+        
+        <h3 style="margin: 30px 0 15px; color: var(--text-primary);">⚙️ How It Works</h3>
+        <ul style="margin-bottom: 20px; padding-left: 20px;">
+            <li style="margin-bottom: 10px;">✅ Trained on a curated dataset of kidney ultrasound images.</li>
+            <li style="margin-bottom: 10px;">✅ Uses YOLOv11m (medium) architecture, exported to ONNX for CPU‑optimized inference.</li>
+            <li style="margin-bottom: 10px;">✅ Achieves <strong>83.5% mAP50</strong> – same accuracy as the original Google Colab training.</li>
+            <li style="margin-bottom: 10px;">✅ Built with Flask, featuring a modern responsive UI with dark/light mode.</li>
+        </ul>
+
+        
+        <p style="margin-top: 40px; text-align: center; color: var(--text-secondary);">
+            Version 1.0 | Developed by UEAS Student(Faraz khan) for Research & Educational Purposes | Not for Commercial Use
+        </p>
+    </div>
+</div>
+{% endblock %}

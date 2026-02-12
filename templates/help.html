@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}How to Use – Kidney Stone Detection{% endblock %}
+
+{% block content %}
+<div style="max-width: 1000px; margin: 0 auto; padding: 20px 0;">
+    <!-- Back to Home button -->
+    <div style="text-align: left; margin-bottom: 20px;">
+        <a href="{{ url_for('home') }}" class="btn btn-outline" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px;">
+            <span style="font-size: 1.2rem;">←</span> Back to Home
+        </a>
+    </div>
+
+    <h1 style="text-align: center; margin-bottom: 30px;">📘 How to Use the Application</h1>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        <!-- SINGLE MODE CARD -->
+        <div style="background: var(--bg-surface); border-radius: 20px; padding: 25px; box-shadow: var(--shadow);">
+            <div style="font-size: 48px; text-align: center; margin-bottom: 15px;">🖼️</div>
+            <h2 style="text-align: center; margin-bottom: 20px;">Single Image Detection</h2>
+            <ol style="padding-left: 20px; line-height: 1.8;">
+                <li>Click <strong>“Single Image Detection”</strong> on the home page.</li>
+                <li>Drag & drop an image or click to browse (JPG, PNG, BMP, TIFF, max 10MB).</li>
+                <li>The original image appears – click <strong>“Detect Stones”</strong>.</li>
+                <li>Wait 1‑2 seconds – the result image with bounding boxes and a summary card will appear.</li>
+                <li>Download the processed image using the <strong>“Download”</strong> button below the result.</li>
+                <li>To analyse another image, click <strong>“Upload New Image”</strong>.</li>
+            </ol>
+        </div>
+        
+        <!-- BATCH MODE CARD -->
+        <div style="background: var(--bg-surface); border-radius: 20px; padding: 25px; box-shadow: var(--shadow);">
+            <div style="font-size: 48px; text-align: center; margin-bottom: 15px;">📁</div>
+            <h2 style="text-align: center; margin-bottom: 20px;">Batch Processing</h2>
+            <ol style="padding-left: 20px; line-height: 1.8;">
+                <li>Click <strong>“Batch Processing”</strong> on the home page.</li>
+                <li>Select a folder containing up to <strong>15 kidney stone images</strong>.</li>
+                <li>Thumbnails of all images will appear – click <strong>“Process All”</strong>.</li>
+                <li>Watch the live progress: <em>“Processing X / Y images…”</em></li>
+                <li>When complete, each result image is shown with its own summary (stone count, confidence, time).</li>
+                <li>Click <strong>“Download All as ZIP”</strong> (top‑right) to save all processed images.</li>
+                <li>Use <strong>“Upload New Folder”</strong> to start another batch.</li>
+            </ol>
+        </div>
+    </div>
+    
+    <!-- Additional tips -->
+    <div style="margin-top: 40px; background: var(--bg-surface); border-radius: 20px; padding: 25px; text-align: center;">
+        <h3 style="margin-bottom: 15px;">🌗 Theme Toggle</h3>
+        <p>Click <strong>“Dark Mode” / “Light Mode”</strong> in the header to switch themes. Your preference is saved automatically.</p>
+        
+        <h3 style="margin: 30px 0 15px;">❓ Need More Help?</h3>
+        <p>Visit our <a href="https://github.com/FarazKhanAI/KidneyStoneDetection.git" target="_blank" rel="noopener noreferrer" style="color: var(--accent-primary);">GitHub repository</a> for detailed documentation and issue reporting.</p>
+    </div>
+</div>
+{% endblock %}

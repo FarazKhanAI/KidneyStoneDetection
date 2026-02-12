@@ -1,5 +1,4 @@
-```markdown
-# 🩺 Kidney Stone Detection · YOLOv11m
+# 🩸 Kidney Stone Detection · YOLOv11m
 
 <div align="center">
 

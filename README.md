@@ -144,6 +144,5 @@ MIT © FarazKhanAI
 
 <div align="center">
   <a href="https://github.com/FarazKhanAI/KidneyStoneDetection">🐙 GitHub</a> ·
-  <a href="#-quick-start">⚡ Quick Start</a> ·
-  <a href="#-disclaimer">⚠️ Disclaimer</a>
+  <a href="#-quick-start">⚡ Quick Start</a>
 </div>
